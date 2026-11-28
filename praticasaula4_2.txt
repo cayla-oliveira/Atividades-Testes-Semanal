@@ -1,0 +1,16 @@
+ATIVIDADES PRATICAS - AULA 4.2 (GIT-KATAS)
+
+1. Basic Stashing:
+Pratiquei o uso de stash para guardar temporariamente alteracoes nao finalizadas da area de trabalho e do Stage, permitindo alternar de contexto e recuperar as mudancas depois.
+
+2. Detached HEAD:
+Pratiquei trabalhar com HEAD apontando diretamente para um commit em vez de um ramo, compreendendo os cuidados para nao perder commits e como associar o trabalho a um ramo.
+
+3. Reset:
+Pratiquei o comando git reset para retroceder ponteiros de ramo e ajustar o Stage e/ou diretorio de trabalho conforme o cenario do exercicio.
+
+4. Squashing:
+Pratiquei agrupar multiplos commits num unico commit para deixar o historico mais limpo e objetivo antes da integracao.
+
+5. Basic Revert:
+Pratiquei reverter alteracoes de um commit anterior com git revert, gerando um novo commit que desfaz as mudancas sem reescrever o historico publicado.
