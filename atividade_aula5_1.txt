@@ -1,0 +1,65 @@
+ATIVIDADE:: CONCEITOS SOBRE TESTES (1)
+
+1. Projetos anteriores e testes realizados
+Em projetos anteriores de programacao e engenharia de software, como um projeto de Programacao Orientada a Objetos (POO) e um programa ou script de linha de comandos, realizei principalmente:
+- Testes manuais executando o programa com diferentes entradas e cenarios de uso, incluindo valores validos, limites e entradas invalidas ou inesperadas.
+- Verificacao das respostas apresentadas na tela ou no terminal e conferencia dos dados ou ficheiros gerados apos a execucao.
+- Testes de regressao simples apos alteracoes no codigo ou refatoracoes para conferir se o que ja funcionava continuava a funcionar.
+
+2. Descricao dos testes nos conceitos do slide (com exemplos praticos)
+- Especificacao do programa: define o comportamento esperado do programa. Por exemplo, numa funcao de calculo ou validacao de dados, aceitar apenas entradas dentro da regra permitida e devolver o resultado esperado ou uma mensagem de erro clara quando estiver fora do intervalo permitido.
+- Dominio de entrada e dominio de saida: num programa que recebe dois numeros inteiros e calcula uma potencia ou valida uma entrada, o dominio de entrada reune todos os pares de valores possiveis que podem ser fornecidos ao programa, enquanto o dominio de saida reune todos os resultados ou respostas possiveis produzidos por ele.
+- Caso de teste e conjunto de teste: um caso de teste junta um dado de entrada especifico ao resultado esperado para esse dado, por exemplo, a entrada (2, 3) com o resultado esperado 8, ou uma entrada invalida com o resultado esperado "Erro". O conjunto de teste e a reuniao de todos os casos de teste usados durante a atividade de teste.
+- Defeito, erro e falha: durante os testes manuais em projetos anteriores, um defeito no codigo (como uma condicao mal escrita ou um indice incorreto) ficava escondido ate ser executado. Quando essa parte era ativada, causava um erro no estado do programa, ou seja, um valor inconsistente na memoria ou um ponto de execucao inesperado durante a execucao do programa. Se esse erro chegava ao resultado final entregue ao utilizador, por exemplo, mostrar um calculo errado ou travar em vez da saida esperada, ocorria uma falha.
+
+ATIVIDADE:: CONCEITOS SOBRE TESTES (2)
+
+3. Referencias na literatura academica (erro, falha, defeito e bug)
+- Erro e Falha:
+  Artigo: "Basic Concepts and Taxonomy of Dependable and Secure Computing" (Avizienis, Laprie, Randell e Landwehr, IEEE Transactions on Dependable and Secure Computing, 2004).
+  Resumo e relacao com os termos: o trabalho apresenta uma taxonomia classica de computacao confiavel, definindo defeito (causa), erro (parte do estado do sistema que pode provocar uma falha) e falha (quando o servico entregue foge ao comportamento correto), alem de explicar como um defeito gera um erro e pode propagar-se ate uma falha.
+
+- Defeito:
+  Artigo: "A Survey of Software Fault Localization" (W. Eric Wong, Ruizhi Gao, Yihao Li, Rui Abreu e Franz Wotawa, IEEE Transactions on Software Engineering, 2016).
+  Resumo e relacao com os termos: faz um levantamento amplo de tecnicas para localizar defeitos em programas com base na execucao de testes, estados do programa, cobertura e modelos, mostrando como encontrar a origem do defeito no codigo facilita a correcao apos falhas observadas.
+
+- Bug:
+  Referencia na literatura: "A Study on Spectrum Based Fault Localization Techniques" e estudos sobre localizacao de defeitos e falhas em engenharia de software (ex.: DeMillo et al., 1997; Wong e Debroy, 2009).
+  Resumo e relacao com os termos: na literatura de engenharia de software, o termo bug e usado de forma corrente para designar problemas ou manifestacoes resultantes de erros e defeitos introduzidos no codigo durante o desenvolvimento e a manutencao do software.
+
+
+
+
+ATIVIDADE:: MOTIVAÇÕES
+
+1. Casos notaveis em que a falta de testes contribuiu para problemas graves
+- Caso: Falha no foguete Ariane 5 (Voo 501, 1996).
+  Relato: Durante o voo inaugural do Ariane 5, um erro de conversao numerica (overflow de um numero de 64 bits para um inteiro com sinal de 16 bits) num modulo reutilizado do Ariane 4 provocou uma falha critica no sistema de orientacao e a destruicao do foguete pouco apos o lancamento. A situacao evidenciou lacunas nos testes de integracao e de validacao do software reutilizado num novo contexto operacional.
+  Referencias: Relatorio da Comissao de Inquerito do Ariane 5 (ESA / Lions et al., 1996) e literatura classica de engenharia de software (ex.: Delamaro, Introducao ao Teste de Software).
+
+2. Relatos de experiencia com sucesso ou melhoria pela adocao de boas praticas de testes
+- Caso: Adocao de testes automatizados e revisao/testes continuos em equipas de desenvolvimento de software.
+  Relato: Em relatos de experiencia na industria de software e na literatura de engenharia de software, a introducao de suites de testes automatizados (como testes unitarios, de integracao e de regressao) integradas ao fluxo de desenvolvimento permite detetar defeitos mais cedo, reduzir o retrabalho e evitar que alteracoes num modulo quebrem funcionalidades existentes (efeito cascata), aumentando a confiabilidade e a facilidade de manutencao do sistema.
+  Referencias: Literatura de engenharia de software e testes de software (ex.: Delamaro, Introducao ao Teste de Software; estudos de caso sobre testes automatizados e regressao).
+
+
+
+ATIVIDADE:: ATORES
+
+1. Vagas na area de testes de software (Junior, Pleno e Senior)
+- Nivel Junior:
+  Habilidades e tecnologias requeridas: logica de programacao, nocoes de testes manuais e elaboracao de casos de teste, registro e acompanhamento de bugs, conhecimento basico de Git/versionamento e primeiros passos em automacao de testes ou testes de API.
+  Referencia da vaga: [inserir titulo/empresa/link da vaga Junior consultada]
+
+- Nivel Pleno:
+  Habilidades e tecnologias requeridas: experiencia com planejamento e execucao de testes funcionais, de regressao e de API, escrita e manutencao de testes automatizados (ex.: Selenium, Cypress, Playwright, JUnit/Pytest ou similares), integracao com CI/CD e analise de qualidade/cobertura.
+  Referencia da vaga: [inserir titulo/empresa/link da vaga Pleno consultada]
+
+- Nivel Senior:
+  Habilidades e tecnologias requeridas: definicao de estrategia de qualidade e arquitetura de testes, mentoria da equipa, automacao avancada, testes de desempenho/seguranca, investigacao profunda de falhas complexas e alinhamento de qualidade com o ciclo de vida do produto.
+  Referencia da vaga: [inserir titulo/empresa/link da vaga Senior consultada]
+
+2. Resumo dos videos sobre carreiras em testes e QA
+- Como grandes empresas tem abordado a area de testes: grandes empresas tratam testes e qualidade como parte central do ciclo de engenharia de software, combinando automacao, engenharia de qualidade (QA / testadores), revisao de requisitos e culturas de responsabilidade compartilhada para entregar software confiavel em escala.
+- O que se espera de um profissional nesta area: espera-se pensamento critico, atencao aos detalhes, capacidade de investigar falhas e reproduzir cenarios, comunicacao clara com programadores e produto, dominio de boas praticas/ferramentas de teste e foco na experiencia do utilizador.
+- Perspetivas futuras para esses papeis e profissionais: a area continua em evolucao com maior automacao, testes integrados desde o inicio do desenvolvimento, uso de novas ferramentas e apoio de IA, mantendo alta demanda por profissionais que saibam planejar, avaliar riscos e garantir qualidade real do produto.
