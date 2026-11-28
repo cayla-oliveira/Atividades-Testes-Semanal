@@ -1,0 +1,82 @@
+PRATICAS AULA 4.2 - GIT KATAS
+Aluna: Cayla Oliveira
+
+==================================================
+1. KATA: BASIC-STASHING
+==================================================
+Comandos utilizados:
+- git status
+- git stash
+- git stash list
+- git diff
+- git stash apply / git stash pop
+- git stash drop
+
+Respostas e observacoes:
+- O comando git stash guarda temporariamente as alteracoes nao commitadas (do diretorio de trabalho e da area de stage), deixando o diretorio de trabalho limpo para trocar de branch ou realizar outras tarefas.
+- Com git stash list e possivel visualizar as entradas armazenadas na pilha de stashes (stash@{0}, etc.).
+- Ao aplicar o stash novamente (git stash pop ou git stash apply), as mudancas guardadas retornam para o diretorio de trabalho.
+
+==================================================
+2. KATA: DETACHED-HEAD
+==================================================
+Comandos utilizados:
+- git log --oneline --graph --all
+- git checkout <sha-do-commit>
+- git status
+- git branch <nome-da-branch>
+- git switch -c <nome-da-branch>
+
+Respostas e observacoes:
+- Ao fazer checkout diretamente em um commit especifico (pelo SHA) em vez de uma branch, o Git entra no estado "detached HEAD" (HEAD desanexado), apontando diretamente para o commit.
+- Commits criados nesse estado nao pertencem a nenhuma branch e podem ser perdidos pela coleta de lixo do Git ao mudar de branch.
+- Para preservar o trabalho feito em detached HEAD, cria-se uma nova branch apontando para aquele commit (ex.: git switch -c nova-branch ou git checkout -b nova-branch).
+
+==================================================
+3. KATA: RESET
+==================================================
+Comandos utilizados:
+- git status
+- git log --oneline --graph --all
+- git reset --soft HEAD~1
+- git reset --mixed HEAD~1
+- git reset --hard HEAD~1
+- git revert HEAD~1
+
+Respostas e observacoes:
+- Estado inicial: diretorio de trabalho limpo, stage vazio e historico linear de commits.
+- git reset --soft HEAD~1: move o ponteiro HEAD/branch um commit para tras (removendo o commit do log), mas mantem as alteracoes na area de stage (prontas para commit) e no diretorio de trabalho.
+- git reset --mixed HEAD~1: move o HEAD um commit para tras e limpa a area de stage para refletir o novo HEAD, mantendo as alteracoes apenas no diretorio de trabalho (nao staged).
+- git reset --hard HEAD~1: move o HEAD um commit para tras e sobrescreve tanto a area de stage quanto o diretorio de trabalho, descartando as alteracoes locais daquele commit.
+- git revert HEAD~1: nao apaga nem reescreve o historico; cria um novo commit no topo do log que desfaz as alteracoes do commit alvo, deixando stage e diretorio de trabalho limpos.
+
+==================================================
+4. KATA: SQUASHING
+==================================================
+Comandos utilizados:
+- git log --oneline -n 8
+- git rebase -i HEAD~5
+- notepad file.txt
+- git status
+- git log --oneline -n 5
+
+Respostas e observacoes:
+- Com git rebase -i HEAD~5, os 5 commits mais recentes referentes a file.txt foram agrupados em um unico commit mantendo o primeiro como "pick" e alterando os quatro seguintes para "squash" (s).
+- Foi escrita uma mensagem unica clara e objetiva para o commit consolidado seguindo as boas praticas do Git.
+- Em seguida, os caracteres indesejados dentro de file.txt foram removidos manualmente no editor sem executar git add ou git commit, mantendo a limpeza apenas no diretorio de trabalho sem alterar o historico de commits.
+
+==================================================
+5. KATA: BASIC-REVERT
+==================================================
+Comandos utilizados:
+- git log --oneline
+- cat greeting.txt
+- git revert HEAD
+- ls
+- git revert <sha-das-credenciais>
+- git show <sha-das-credenciais>
+
+Respostas e observacoes:
+- Ao executar git revert no commit mais recente, o comando ADICIONOU um novo commit ao historico que reverte as alteracoes do commit anterior.
+- Ao reverter o commit que adicionou o arquivo de credenciais, foi ADICIONADO 1 novo commit de reversao (nenhum commit antigo foi removido ou alterado).
+- Ao inspecionar com git show <sha-das-credenciais>, verificou-se que o arquivo de credenciais NAO foi removido do Git: ele foi removido apenas do diretorio de trabalho atual, mas continua visivel no commit original dentro do historico.
