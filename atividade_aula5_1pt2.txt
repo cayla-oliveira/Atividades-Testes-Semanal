@@ -1,0 +1,122 @@
+ATIVIDADE:: TIPOS DE TESTE
+
+1. Tecnicas, ferramentas e referencias para cada tipo de teste visto
+
+- Teste Exploratorio:
+  Tecnicas: exploracao guiada por heuristicas, modelos mentais, cenarios realistas de uso e analise de valores limites.
+  Ferramentas: navegadores web (DevTools), gravadores de sessao/tela, planilhas ou ferramentas de registro de sessoes exploratorias (ex.: TestRail, Jira/Xray).
+  Referencias: Delamaro (Introducao ao Teste de Software) e slides da Aula 5.1 (prof. Victor Sobreira).
+
+- Teste de Unidade:
+  Tecnicas: particionamento em classes de equivalencia, analise de valor limite e teste estrutural (cobertura de comandos/ramos).
+  Ferramentas: JUnit, xUnit, Pytest, Jest.
+  Referencias: Delamaro (Introducao ao Teste de Software) e slides da Aula 5.1 (FERRAMENTAS).
+
+- Teste de Integracao:
+  Tecnicas: integracao incremental (top-down, bottom-up, sanduiche) e integracao big-bang, verificando interfaces e comunicacao entre modulos e banco de dados.
+  Ferramentas: JUnit, xUnit, Cypress, Jenkins, Robot Framework.
+  Referencias: Delamaro (Introducao ao Teste de Software) e slides da Aula 5.1 (FERRAMENTAS).
+
+- Teste de API:
+  Tecnicas: validacao de contratos/esquemas (JSON/XML), codigos de status HTTP, parametros de consulta/corpo e fluxos de autenticacao.
+  Ferramentas: Postman, SoapUI, REST Assured, Cypress, Robot Framework.
+  Referencias: Slides da Aula 5.1 (TESTE DE API e FERRAMENTAS).
+
+- Teste de Sistema:
+  Tecnicas: testes baseados em requisitos funcionais e nao funcionais de ponta a ponta (end-to-end).
+  Ferramentas: Selenium, Appium, Cypress, Robot Framework, MicroFocus SilkTest, Squish GUI Tester.
+  Referencias: Delamaro (Introducao ao Teste de Software) e slides da Aula 5.1 (FERRAMENTAS).
+
+- Teste de Aceitacao:
+  Tecnicas: Teste de Aceitacao do Usuario (UAT), aceitacao de contrato, aceitacao operacional e desenvolvimento guiado por comportamento (BDD).
+  Ferramentas: Cucumber, Robot Framework, Cypress, MicroFocus SilkTest.
+  Referencias: Slides da Aula 5.1 (TESTE DE ACEITACAO e FERRAMENTAS).
+
+- Teste de Usabilidade:
+  Tecnicas: observacao/gravacao de usuarios em cenarios de uso, prototipos e personas, analise de tarefas, entrevistas e avaliacao heuristica por especialistas.
+  Ferramentas: UserTesting, Crazy Egg, prototipos interativos (Figma) e gravadores de sessao.
+  Referencias: Slides da Aula 5.1 (TESTE DE USABILIDADE e FERRAMENTAS).
+
+- Teste de Desempenho (incluindo Carga e Estresse):
+  Tecnicas: simulacao de usuarios virtuais concorrentes, aumento gradual de carga (teste de carga) e execucao acima dos limites operacionais (teste de estresse).
+  Ferramentas: Apache JMeter, K6, Gatling, LoadRunner.
+  Referencias: Slides da Aula 5.1 (TESTE DE DESEMPENHO e FERRAMENTAS).
+
+- Teste de Seguranca:
+  Tecnicas: analise de vulnerabilidades, testes de penetracao (pentest), verificacao de autenticacao/autorizacao e testes sob entradas maliciosas ou condicoes adversas.
+  Ferramentas: OWASP ZAP, Burp Suite, SoapUI.
+  Referencias: Slides da Aula 5.1 (TESTE DE SEGURANCA e FERRAMENTAS).
+
+- Teste de Confiabilidade:
+  Tecnicas: execucao prolongada sob carga para medicao de disponibilidade, tempo medio entre falhas (MTBF), tempo medio entre reparos (MTTR), recuperabilidade e tolerancia a falhas.
+  Ferramentas: Apache JMeter, K6, Gatling, LoadRunner e ferramentas de monitoramento de disponibilidade.
+  Referencias: Slides da Aula 5.1 (TESTE DE CONFIABILIDADE e FERRAMENTAS).
+
+- Teste de Regressao:
+  Tecnicas: reexecucao completa (exaustiva) ou parcial/seletiva da suite de testes apos correcao de bugs, novas funcionalidades ou integracoes.
+  Ferramentas: JUnit, Cypress, Selenium, Robot Framework, Jenkins (integracao continua).
+  Referencias: Delamaro (Introducao ao Teste de Software) e slides da Aula 5.1 (TESTE DE REGRESSAO).
+
+- Teste de Recuperacao:
+  Tecnicas: inducao controlada de falhas (queda de servidor, banco de dados ou rede) para medir tempo de recuperacao, completude dos dados, facilidade e redundancia.
+  Ferramentas: scripts de automacao/infraestrutura, JUnit/testes de integracao com simulacao de falha de banco e ferramentas de monitoramento.
+  Referencias: Slides da Aula 5.1 (TESTE DE RECUPERACAO).
+
+- Teste de Configuracao (instalacao, ambiente ou compatibilidade):
+  Tecnicas: execucao em matriz de ambientes variados (diferentes sistemas operacionais, navegadores, bancos de dados, versoes de bibliotecas e configuracoes de hardware).
+  Ferramentas: Selenium (Selenium Grid), Applitools, maquinas virtuais e containers (Docker).
+  Referencias: Slides da Aula 5.1 (TESTE DE CONFIGURACAO e FERRAMENTAS).
+
+2. Exemplos de artefatos produzidos por essas tecnicas e ferramentas
+- Codigo de casos de teste automatizados (ex.: classes Java com @Test no JUnit, scripts .cy.js no Cypress ou arquivos .robot no Robot Framework).
+- Colecoes de requisicoes e scripts de assercao de API (ex.: arquivos JSON de colecoes do Postman).
+- Arquivos de cenario em linguagem natural estruturada (ex.: arquivos .feature escritos em Gherkin no Cucumber).
+- Planos de teste de carga e scripts de simulacao (ex.: arquivos .jmx no Apache JMeter ou scripts JavaScript no K6).
+- Logs de execucao, capturas de tela (screenshots), videos de falhas e relatorios de cobertura de codigo (ex.: JaCoCo, Istanbul/NYC).
+- Relatorios de bugs/defeitos com passos para reproducao, resultado esperado e resultado obtido.
+
+3. Exemplos de relatorios de execucao para tres tipos de teste
+
+- Exemplo 1 - Relatorio de Teste de Unidade (JUnit / Surefire Report):
+  Cabecalho: Suite IntegerSequenceTest | Data: 28/11/2026 | Ambiente: Java 17 / Maven
+  Resumo: Total de testes: 5 | Passaram: 5 | Falharam: 0 | Erros: 0 | Tempo total: 0,14s
+  Detalhe dos casos:
+  [PASS] testBasicRange (0,02s) - Intervalo de -2 a 4 retornou a sequencia esperada.
+  [PASS] testSingleElementRange (0,01s) - Intervalo de 3 a 3 retornou [3].
+  [PASS] testInvalidRangeThrowsException (0,01s) - Intervalo invertido lancou excecao conforme especificacao.
+
+- Exemplo 2 - Relatorio de Teste de API (Postman / Newman Report):
+  Cabecalho: Colecao API Vagas | Endpoint: GET /normal/webapi/find?id=1 | Ambiente: Homologacao
+  Resumo: Requisicoes executadas: 4 | Assercoes totais: 12 | Aprovadas: 11 | Reprovadas: 1
+  Detalhe dos casos:
+  [PASS] Status code 200 OK retornado (tempo de resposta: 118 ms).
+  [PASS] Campo jobTitle igual a "Software Engg".
+  [FAIL] Validacao de parametro id inexistente - Esperado status 404, obtido status 500 (Bug #14 registrado).
+
+- Exemplo 3 - Relatorio de Teste de Desempenho / Carga (Apache JMeter Summary Report):
+  Cabecalho: Plano de Carga Loja Virtual | Usuarios virtuais: 200 | Duracao: 15 min
+  Resumo: Total de amostras: 18.450 | Media de resposta: 240 ms | Percentil 95%: 510 ms | Vazao (Throughput): 20,5 req/s | Taxa de erro: 0,32%
+  Detalhe por transacao:
+  HomePage-success: 6.200 amostras | Media: 150 ms | Erro: 0,00%
+  AddToCart-success: 6.150 amostras | Media: 290 ms | Erro: 0,15%
+  Checkout-confirm: 6.100 amostras | Media: 380 ms | Erro: 0,80% (gargalo identificado acima de 180 usuarios simultaneos).
+
+
+ATIVIDADE:: HISTÓRICO E EVOLUÇÃO
+
+1. Quais foram as primeiras iniciativas para a criacao de testes de software?
+Nos primórdios da computação (décadas de 1940 e 1950), os programas eram pequenos e frequentemente testados de forma ad-hoc ou empírica pelos próprios programadores, muitas vezes confundindo teste com depuração (debugging) e verificação de hardware/lógica. Com o aumento da complexidade dos sistemas e o surgimento da engenharia de software, passaram a surgir abordagens mais estruturadas, como o ciclo V e o modelo em cascata com fases distintas de teste, além de obras clássicas de referência (como a de Glenford Myers em 1979) que ajudaram a tratar o teste como disciplina própria e focada em encontrar defeitos.
+
+2. Como sao feitos testes no Google?
+O Google adota uma cultura em que a qualidade e a testabilidade são responsabilidade de toda a engenharia, combinando forte automação de testes (unitários, de integração e de sistema/end-to-end) executados continuamente no fluxo de código com engenheiros focados em qualidade e infraestrutura de testes (como os papéis descritos em "Meet Test Engineers at Google" e na literatura de engenharia de software do Google, como "How Google Tests Software"). Em vez de deixar a qualidade apenas para uma etapa final manual, os testes são integrados ao desenvolvimento diário, com revisão de código, execução automatizada rápida e análise de falhas.
+
+3. Cite um autor de referencia sobre o tema "Testes"
+Marcio Delamaro (autor de "Introdução ao Teste de Software", referência base da disciplina) — ou, igualmente na literatura clássica da área, Glenford J. Myers ("The Art of Software Testing") ou Mauro Pezzè e Michal Young.
+
+4. O que deve haver em um plano de testes?
+Um plano de testes deve definir de forma clara como a atividade de teste será conduzida, incluindo pelo menos:
+- Objetivos e escopo do teste (o que será testado e o que fica de fora, incluindo requisitos funcionais e não funcionais);
+- Estratégia e tipos/níveis de teste a serem aplicados;
+- Critérios de entrada e de saída (condições para iniciar, concluir, aprovar ou interromper os testes);
+- Recursos necessários (equipe/papéis, ambientes, dados de teste e ferramentas);
+- Cronograma, riscos/contingências e artefatos/relatórios que serão gerados e acompanhados.
