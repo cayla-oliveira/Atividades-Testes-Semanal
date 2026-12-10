@@ -1,0 +1,42 @@
+RELATÓRIO DA AULA PRÁTICA 3.2 – GIT KATAS
+Aluna: Cayla Eduarda Dos Reis Oliveira
+Data: 10/12/2026
+Repositório: Atividades-Testes-Semanal (pasta Pratica_Aula3_2)
+
+1. OBJETIVO
+Praticar a criação e troca de branches, fusão (merge), resolução de conflitos e reorganização de histórico (rebase) com os exercícios do Git Katas (Eficode Academy).
+
+2. RESUMO DOS EXERCÍCIOS REALIZADOS
+
+2.1. basic-branching
+- O que foi feito: Criação da branch mybranch, troca para ela, criação e commit dos arquivos file1.txt e file2.txt, retorno para a master e comparação das diferenças entre os ramos.
+- Comandos principais: source setup.sh, git branch mybranch, git switch mybranch, git add, git commit, git diff master mybranch, git log --oneline --graph --all.
+- Resultado: Os arquivos ficaram isolados na branch mybranch sem alterar a master, mostrando que branches são leves no Git.
+
+2.2. ff-merge (Merge Avançado Rápido)
+- O que foi feito: Criação da branch feature/uppercase, alteração de greeting.txt para letras maiúsculas, commit, retorno à master, fusão da branch e exclusão da branch de recurso.
+- Comandos principais: git branch feature/uppercase, git switch feature/uppercase, git add, git commit, git switch master, git merge feature/uppercase, git branch -d feature/uppercase.
+- Resultado: Como a master não tinha novos commits após a criação da branch, o Git fez um Fast-Forward merge em linha reta, sem criar commit extra de fusão.
+
+2.3. 3-way-merge (Fusão de 3 Vias)
+- O que foi feito: Criação da branch greeting com alteração em greeting.txt e commit, retorno à master com criação e commit do README.md, visualização do histórico bifurcado e fusão da greeting na master.
+- Comandos principais: git switch -c greeting, git switch master, git log --oneline --graph --all, git diff master greeting, git merge greeting.
+- Resultado: Como as duas branches evoluíram em paralelo, o Git realizou uma fusão de 3 vias e criou um commit extra de merge unindo os dois históricos.
+
+2.4. merge-conflict (Conflito de Merge)
+- O que foi feito: Tentativa de merge de merge-conflict-branch1 na master, conferência do conflito em greeting.txt, remoção manual dos marcadores de conflito mantendo os dois conteúdos e finalização do merge.
+- Comandos principais: git merge merge-conflict-branch1, git status, git add greeting.txt, git commit, git log --oneline --graph.
+- Resultado: O conflito foi resolvido manualmente sem perder as alterações dos dois lados, concluindo o commit de fusão na master.
+
+2.5. merge-mergesort
+- O que foi feito: Listagem das branches master e Mergesort-Impl, execução do merge de Mergesort-Impl na master, identificação do conflito em mergesort.py, edição manual para resolver o conflito e conclusão do commit.
+- Comandos principais: git branch, git merge Mergesort-Impl, git status, git add mergesort.py, git commit.
+- Resultado: A implementação do mergesort.py foi integrada na master após a resolução manual do conflito.
+
+2.6. rebase-branch
+- O que foi feito: Consulta das branches e do log da master, troca para a branch uppercase, comparação dos logs, execução do rebase sobre a master, retorno à master e merge da uppercase.
+- Comandos principais: git branch -a, git log --oneline, git switch uppercase, git rebase master, git switch master, git merge uppercase, git log --oneline --graph --all.
+- Resultado: Os commits da uppercase foram reaplicados no topo da master, deixando o histórico linear após o merge.
+
+3. CONCLUSÃO
+A prática permitiu entender na hora a diferença entre Fast-Forward merge, 3-way merge, resolução manual de conflitos e rebase, além de organizar os arquivos resultantes dentro da pasta Pratica_Aula3_2 no repositório do GitHub.
