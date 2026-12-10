@@ -1,0 +1,40 @@
+RELATÓRIO DE ATIVIDADE PRÁTICA — GIT KATAS (AULA 4.2)
+Aluna: Cayla Eduarda Dos Reis Oliveira
+Ferramenta utilizada: Git Bash
+
+====================================================================
+1. GIT KATA: ARMAZENAMENTO BÁSICO (stash)
+====================================================================
+- Inspeção inicial com `git status -s`, `git diff`, `git diff --staged` e `git log --oneline --all --graph`, identificando alterações encenadas (índice) e não encenadas no arquivo `file.txt`.
+- Uso de `git stash` para guardar temporariamente as alterações em andamento e deixar o diretório de trabalho limpo para corrigir `bug.txt` na branch `master` e realizar o commit da correção.
+- Comparação entre `git stash apply` (que restaura tudo sem manter a área de estágio) e `git stash apply --index` (após `git reset --hard HEAD`), que restaura corretamente tanto as mudanças em staging quanto as do diretório de trabalho.
+- Limpeza da pilha de stash com `git stash drop` e verificação com `git stash list`.
+
+====================================================================
+2. GIT KATA: ESTADO DE CABEÇA DESLIGADO (detached HEAD)
+====================================================================
+- Verificação do estado `HEAD detached` com `git status` e `git log --oneline --graph --all`, observando que o `HEAD` apontava diretamente para um commit específico em vez de uma branch.
+- Retorno à branch principal com `git switch master`.
+- Identificação do hash do primeiro commit ("The beginning") no histórico, entrada proposital em modo `detached HEAD` com `git switch --detach <hash>` e criação da nova branch a partir dele com `git switch -c <nome-do-ramo>`.
+
+====================================================================
+3. GIT KATA: GIT RESET (reset e revert)
+====================================================================
+- Execução e comparação dos três modos de `git reset` sobre `HEAD~1`:
+  * `--soft`: move o `HEAD` para o commit anterior mantendo as alterações no diretório de trabalho e na área de estágio (staging).
+  * `--mixed` (padrão): move o `HEAD` e limpa a área de estágio, mantendo as alterações apenas no diretório de trabalho.
+  * `--hard`: move o `HEAD`, limpa a área de estágio e descarta permanentemente as alterações no diretório de trabalho.
+- Uso de `git revert HEAD~1` para desfazer alterações de forma segura em histórico compartilhado, criando um novo commit inverso sem apagar commits anteriores.
+
+====================================================================
+4. GIT KATA: SQUASH COMMITS (rebase -i)
+====================================================================
+- Uso de `git rebase -i HEAD~5` para agrupar os 5 commits mais recentes em um único commit (`pick` no primeiro e `squash` nos quatro seguintes), redigindo uma mensagem padronizada com título no imperativo (até 50 caracteres) e corpo descritivo.
+- Remoção dos caracteres indesejados em `file.txt` e incorporação da correção ao mesmo commit com `git add file.txt` e `git commit --amend --no-edit`, sem gerar commits extras no histórico.
+
+====================================================================
+5. GIT KATA: REVERT BÁSICO (revert)
+====================================================================
+- Inspeção do histórico com `git log --oneline` e leitura de `greeting.txt` com `cat`.
+- Reversão de alterações indesejadas com `git revert`, constatando que o comando adiciona um novo commit ao topo do histórico em vez de remover commits antigos.
+- Localização do SHA do commit que adicionou o arquivo de credenciais e execução de `git revert <sha>`, removendo o arquivo do diretório de trabalho atual, mas confirmando com `git show <sha>` que o commit original permanece registrado no histórico do Git.
