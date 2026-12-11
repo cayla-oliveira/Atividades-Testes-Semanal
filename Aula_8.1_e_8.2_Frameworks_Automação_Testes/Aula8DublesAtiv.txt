@@ -1,0 +1,46 @@
+ATIVIDADE 1 - DEMAIS DUBLES DE TESTE (DUMMY, FAKE E TEST SPY)
+
+- Definicoes breves:
+  * Dummy Object: objeto passado apenas para preencher parametros obrigatorios, sem ser usado na logica do teste.
+  * Test Spy: duble que registra chamadas feitas ao componente (como argumentos ou numero de vezes invocado) para verificar interacoes.
+  * Fake Object: implementacao simplificada e funcional de uma dependencia (ex.: repositorio em memoria), mais leve que o componente real.
+
+- Principais diferencas:
+  * Dummy nao tem comportamento relevante e apenas satisfaz assinaturas; Spy observa/registra como o SUT interagiu com ele; Fake entrega uma logica operacional simplificada para substituir recursos pesados.
+
+- Exemplos praticos:
+  * Dummy: passar um objeto de log vazio ou nulo para instanciar um servico que so calcula frete.
+  * Test Spy: um gravador de notificacoes que guarda quais mensagens foram enviadas para conferir se o metodo foi chamado.
+  * Fake: uma classe de usuarios que salva e busca dados em um Map na memoria em vez de conectar a um banco real.
+
+
+ATIVIDADE 2 - TESTES COM EASYMOCK
+
+- Resumo e exemplos testados:
+  * O EasyMock reduz a criacao manual repetitiva de mocks ao gerar dubles dinamicamente para interfaces ou classes.
+  * Exemplo 1 (retorno simulado): configurar expectativa com expect(...).andReturn(...), ativar com replay(...) e validar chamada com verify(...).
+  * Exemplo 2 (chamada sem retorno / void): registrar interacao esperada no mock, chamar o metodo do SUT e usar verify(...) para confirmar que ocorreu.
+  * Exemplo 3 (simulacao de excecao): configurar andThrow(...) no mock para testar como o SUT reage a falhas da dependencia.
+  * Recursos principais: createMock, expect, replay, verify e simulacao de retornos/excecoes.
+  * [Registrar aqui a saida/resultado capturado ao rodar os 3 exemplos no seu ambiente.]
+
+
+ATIVIDADE 3 - TESTES COM MOCKITO
+
+- Exemplos notaveis:
+  * Criacao de mocks com anotacoes (@Mock e @InjectMocks / MockitoExtension).
+  * Definicao de comportamento com when(...).thenReturn(...) e lancamento de excecoes com thenThrow(...).
+  * Verificacao de interacoes com verify(...) (ex.: conferir se um metodo foi chamado ou quantas vezes foi acionado).
+
+- Funcionalidades mais interessantes:
+  * Menos codigo repetitivo em comparacao a classes mock escritas na mao.
+  * Sintaxe simples e legivel para simular respostas e verificar chamadas sem depender de infraestrutura real.
+
+
+ATIVIDADE 4 - COMPARATIVO ENTRE FRAMEWORKS PARA MOCK
+
+- EasyMock, JMock e Mockito reduzem o esforco de escrever classes mock repetitivas manualmente, facilitando isolar dependencias nos testes.
+- EasyMock: cria mocks dinamicos e trabalha com ciclo de expectativas, replay() e verify().
+- JMock: foca na definicao de expectativas de comportamento sobre o contexto de mock (Mockery/Expectations).
+- Mockito: oferece sintaxe direta para stubbing (when/thenReturn) e verificacao de chamadas (verify) com pouca verbosidade.
+- Em geral, todos ajudam a criar mocks/stubs de forma mais rapida e limpa do que implementar dubles manuais do zero.
