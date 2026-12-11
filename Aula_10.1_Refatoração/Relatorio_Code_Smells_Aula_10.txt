@@ -1,0 +1,105 @@
+ATIVIDADE: DETECÇÃO DE CODE SMELLS
+Aluna: Cayla Eduarda Dos Reis Oliveira
+
+=======
+QUESTÃO 1 — IDENTIFICAÇÃO DE CODE SMELLS NOS CÓDIGOS 
+
+1. Classe CalculadoraPedido (método gerarResumoPedido)
+
+- Método Longo (Long Method): O método concentra diversas responsabilidades em um único bloco extenso (cálculo do valor conforme o tipo de cliente, aplicação de desconto por quantidade de itens, aplicação de cupom com limite mínimo e montagem da string de saída), tornando a leitura e a manutenção mais difíceis.
+
+- Condicionais encadeadas / Comandos Switch (Switch Statements): A estrutura if / else if verifica repetidamente o valor de tipoCliente ("COMUM", "VIP", "FUNCIONARIO") para decidir o cálculo, em vez de delegar esse comportamento para uma estrutura orientada a objetos mais coesa.
+
+- Código Duplicado (Duplicate Code): O cálculo do desconto de 5% quando itens > 5 é repetido dentro de cada ramo do tipo de cliente, o que obriga a alterar vários pontos caso essa regra mude.
+
+- Obsessão Primitiva (Primitive Obsession): Parâmetros como tipoCliente (representado por String) e dados isolados do pedido são passados diretamente em vez de encapsular conceitos do domínio em estruturas ou tipos próprios.
+
+
+
+2. Classe RelatorioAluno (método imprimirBoletim)
+
+- Código Duplicado (Duplicate Code): A lógica de classificação da situação do aluno (APROVADO, RECUPERACAO e REPROVADO a partir de limites numéricos) aparece duplicada para a média regular e para a média final.
+
+- Método Longo (Long Method): O método imprimirBoletim acumula cálculos de médias, regras de aprovação/recuperação e impressão no console em uma única rotina.
+
+- Obsessão Primitiva (Primitive Obsession): As notas (n1, n2, n3, rec1, rec2) e o nome do aluno são tratados como argumentos primitivos/String soltos em vez de reunidos em uma abstração que represente o aluno ou suas avaliações.
+
+
+
+========
+QUESTÃO 2 — COMO MELHORAR OS PROJETOS E REMOVER OS CODE SMELLS
+======
+
+
+1. Refatoração da classe CalculadoraPedido (CalculadoraPedidoRefatorado)
+
+- Extrair Método (Extract Method): Dividir o método longo gerarResumoPedido em métodos menores e focados em uma única responsabilidade (calcularPrecoPorTipo, aplicarDescontoQuantidade, aplicarCupom e formatarResumo).
+
+- Remover Código Duplicado: Retirar o cálculo repetido de 5% de desconto para mais de 5 itens de dentro de cada ramificação condicional, aplicando-o uma única vez após o cálculo base por tipo de cliente.
+
+- Reduzir Condicionais Encadeadas e Obsessão Primitiva: Organizar os percentuais por tipo de cliente em um enum (TipoCliente) com cálculo próprio, deixando o código mais limpo e fácil de estender.
+
+2. Refatoração da classe RelatorioAluno (RelatorioAlunoRefatorado)
+
+- Extrair Método (Extract Method): Criar métodos específicos para calcular a média (calcularMedia) e definir a situação do aluno (classificarSituacao), evitando repetir a mesma lógica duas vezes para a média regular e a média final.
+
+- Agrupar Dados / Reduzir Obsessão Primitiva: Reunir os dados do aluno e as notas em uma estrutura própria (NotasAluno), simplificando a assinatura do método imprimirBoletim e melhorando a legibilidade.
+
+
+=====================
+QUESTÃO 3 — EXEMPLOS REAIS EM REPOSITÓRIOS DO GIT / GITHUB
+=====================
+
+2 projetos populares em Java no GitHub com alterações e refatorações reais no código:
+
+1. Repositório: TheAlgorithms/Java
+- Link: https://github.com/TheAlgorithms/Java/pull/6372/changes/9252fe61c32ed09e175b9de12f86f86485be97f7
+- Arquivo alterado: src/main/java/com/thealgorithms/scheduling/SJFScheduling.java (e testes em SJFSchedulingTest.java)
+
+- Trecho / alterações do diff:
+  * Ordenação por arrivalTime: troca de laços for aninhados manuais por processes.sort(Comparator.comparingInt(ProcessDetails::getArrivalTime)).
+  * Avanço de tempo: troca de loop com incremento unitário (for (j = 0; j < runtime; j++) { time++; }) por time += running.getBurstTime().
+  * Seleção do menor burst time: troca de busca manual com índices e variáveis auxiliares por readyProcesses.stream().min(Comparator.comparingInt(ProcessDetails::getBurstTime)).orElse(null).
+  * Encapsulamento e listas: uso de List<...>, private final nos atributos e List.copyOf(processes) em getProcesses().
+
+2. Repositório: Netflix/eureka
+- Link: https://github.com/Netflix/eureka/pull/1615/files (PR #1615)
+- Arquivos alterados: getMetadataMap(), RedirectingEurekaHttpClient.java, DiscoveryClient.java, eureka-client/build.gradle e build.gradle
+
+- Trecho / alterações do diff:
+  * getMetadataMap(): troca de config.subset(subsetPrefix).getKeys() e concatenação de prefixo por ConfigurationManager.getConfigInstance().getKeys(subsetPrefix) com iteração while e extração da chave relativa com substring(subsetPrefix.length() + 1).
+  * Imports e dependências: atualização de org.apache.commons.lang.exception.ExceptionUtils para org.apache.commons.lang3.exception.ExceptionUtils em RedirectingEurekaHttpClient.java e DiscoveryClient.java, além do ajuste de commonsLang3Version e dependências no build.gradle.
+
+=============
+QUESTÃO 4 — COMO O PROBLEMA FOI RESOLVIDO NOS EXEMPLOS DO GIT / GITHUB
+==========
+
+1. No exemplo do TheAlgorithms/Java (SJFScheduling.java e SJFSchedulingTest.java)
+- Substituição de loops manuais por recursos modernos do Java: a ordenação por tempo de chegada com laços for aninhados foi substituída por processes.sort(Comparator.comparingInt(ProcessDetails::getArrivalTime)), e a busca do processo com menor burst time por índice/variáveis auxiliares foi simplificada para readyProcesses.stream().min(Comparator.comparingInt(ProcessDetails::getBurstTime)).orElse(null).
+
+- Simplificação de incremento de tempo: o laço que incrementava a variável time de 1 em 1 foi trocado por soma direta (time += running.getBurstTime()), tornando a intenção mais clara.
+- Melhor encapsulamento e testes: os campos passaram a usar List com private final, getProcesses() passou a retornar List.copyOf(processes) e os testes foram consolidados com @ParameterizedTest em SJFSchedulingTest.java.
+
+2. No exemplo do Netflix/eureka (PR #1615)
+- Ajuste na leitura de configurações e chaves: em getMetadataMap(), o acesso via config.subset(subsetPrefix).getKeys() foi substituído pela iteração via ConfigurationManager.getConfigInstance().getKeys(subsetPrefix) com extração direta da chave relativa usando substring(subsetPrefix.length() + 1).
+
+- Atualização de biblioteca e dependências: as classes RedirectingEurekaHttpClient.java e DiscoveryClient.java migraram o import de ExceptionUtils de org.apache.commons.lang para org.apache.commons.lang3, acompanhando a atualização das dependências e versões nos arquivos build.gradle.
+
+==============
+QUESTÃO 5 — COMPARAÇÃO DE FERRAMENTAS DE CODE SMELLS
+==============
+
+1. SonarQube / SonarLint
+   - Linguagens: Java, JavaScript/TypeScript, Python, C#, entre outras.
+   - Tipo de análise: Análise estática de código (code smells, bugs e vulnerabilidades).
+   - Pontos fortes: Detecção detalhada de code smells, métricas de qualidade e feedback em tempo real dentro da IDE (IntelliJ/VS Code).
+
+2. PMD
+   - Linguagens: Java, Apex, JavaScript, XML, entre outras.
+   - Tipo de análise: Análise estática baseada em conjuntos de regras configuráveis.
+   - Pontos fortes: Grande variedade de regras prontas para identificar código complexo, duplicado, variáveis não utilizadas e más práticas.
+
+3. Checkstyle
+   - Linguagens: Principalmente Java.
+   - Tipo de análise: Verificação de padrões de codificação e estilo (style guide).
+   - Pontos fortes: Garante padronização de nomenclatura, indentação, tamanho de métodos e organização das classes.
